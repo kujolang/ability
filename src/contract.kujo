@@ -25,7 +25,7 @@ export valid_ability_version := func(value) {
 
 func validate_schema(schema, field_name) {
     if type(schema) != "dict" { return failure("invalid_ability_schema", field_name + " must be an object", {"field": field_name}) }
-    if len(to_json(schema)) > 65536 { return failure("invalid_ability_schema", field_name + " exceeds 64 KiB", {"field": field_name}) }
+    if byte_length(to_json(schema)) > 65536 { return failure("invalid_ability_schema", field_name + " exceeds 64 KiB", {"field": field_name}) }
     report := null
     validation_error := null
     try { report = json_schema_validate({}, schema) } except e { validation_error = e }

@@ -9,6 +9,13 @@ assert(json_schema_validate(definition, schema)["valid"], "example must satisfy 
 assert(validate_ability_value({"query": "ability"}, definition["input_schema"], "input")["ok"], "valid input must pass")
 assert(validate_ability_value({"query": 7}, definition["input_schema"], "input")["ok"] == false, "invalid input must fail")
 
+oversized := parse_json(to_json(definition))
+wide_schema := oversized["input_schema"]
+wide_schema["description"] := repeat("é", 40000)
+oversized["input_schema"] := wide_schema
+assert(len(to_json(oversized["input_schema"])) < 65536, "fixture must fit the character count")
+assert(validate_ability_definition(oversized)["code"] == "invalid_ability_schema", "schema size limit counts UTF-8 bytes")
+
 invalid := parse_json(to_json(definition))
 invalid["idempotency"] := {"mode": "retry-all"}
 assert(validate_ability_definition(invalid)["code"] == "invalid_ability_idempotency_mode", "unknown idempotency mode must fail")
