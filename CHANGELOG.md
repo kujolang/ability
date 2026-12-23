@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 - 2026-12-23
+
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Count schema limits in UTF-8 bytes, preserve receipt identity, and reserve fixture idempotency keys before execution. Verify with Fence 1.1.1.
+
 ## 1.3.0 - 2026-10-21
 
 - Add optional host-neutral effect semantics with cross-language validation.

@@ -25,9 +25,9 @@ jobs:
 
       - name: Install pinned Kujo runtime
         id: kujo
-        uses: kujolang/kujo/.github/actions/setup-kujo@fc53093f35e4236682bbbf5ab1ccc8d2b4df990c
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
         with:
-          version: v1.6.0
+          version: v1.11.0
 
       - name: Export Kujo runtime path
         shell: bash
@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           fence_dir="$RUNNER_TEMP/fence"
           git clone --filter=blob:none https://github.com/kujolang/fence.git "$fence_dir"
-          git -C "$fence_dir" checkout --detach fc7a000ba837050bf8bffee6252835ef0ceb55a0
-          test "$(git -C "$fence_dir" rev-parse HEAD)" = "fc7a000ba837050bf8bffee6252835ef0ceb55a0"
+          git -C "$fence_dir" checkout --detach 58f0bc51c5c4287665ca423e864af61f9c19482f
+          test "$(git -C "$fence_dir" rev-parse HEAD)" = "58f0bc51c5c4287665ca423e864af61f9c19482f"
           echo "FENCE_SCRIPT=$fence_dir/fence.kujo" >> "$GITHUB_ENV"
 
       - name: Verify tag and release gates
@@ -86,4 +86,4 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/release/* --verify-tag --notes-file docs/RELEASE_1_3_0.md --title "Kujo Ability ${GITHUB_REF_NAME}"
+        run: gh release create "$GITHUB_REF_NAME" dist/release/* --verify-tag --notes-file docs/RELEASE_1_3_1.md --title "Kujo Ability ${GITHUB_REF_NAME}"
